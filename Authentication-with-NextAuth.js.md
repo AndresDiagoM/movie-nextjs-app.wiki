@@ -81,3 +81,40 @@ export default function Component() {
   );
 }
 ```
+
+
+
+If you're using Next.js 13.2 or above with the new App Router (app/), you can leverage Route Handlers for initialization. Refer to the official NextAuth.js guide for more details: [Route Handlers Initialization](https://next-auth.js.org/configuration/initialization#route-handlers-app)
+
+
+## Configuration with Route Handlers (Next.js 13.2+)
+
+
+If you're using Next.js 13.2 or above with the App Router, you can initialize NextAuth.js using Route Handlers. This approach offers a more modern way to handle authentication requests within the app directory.
+
+
+```bash
+// filepath: app/api/auth/[...nextauth]/route.ts
+import NextAuth from "next-auth";
+import Providers from "next-auth/providers";
+
+export const authOptions = {
+    providers: [
+      Providers.Google({
+        clientId: process.env.GOOGLE_CLIENT_ID,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      }),
+      // Add more providers here
+    ],
+    // ... other configuration options if needed
+  };
+
+const handler = NextAuth(authOptions);
+export { handler as GET, handler as POST };
+```
+For detailed instructions and advanced configuration options, refer to the official NextAuth.js guide: [Route Handlers Initialization](https://next-auth.js.org/configuration/initialization#route-handlers-app)
+
+
+
+
+
