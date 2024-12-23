@@ -115,6 +115,29 @@ export { handler as GET, handler as POST };
 For detailed instructions and advanced configuration options, refer to the official NextAuth.js guide: [Route Handlers Initialization](https://next-auth.js.org/configuration/initialization#route-handlers-app)
 
 
+## Add Google Provider
+
+https://next-auth.js.org/providers/google 
+
+Configuration
+https://console.developers.google.com/apis/credentials
+
+The "Authorized redirect URIs" used when creating the credentials must include your full domain and end in the callback path. For example;
+
+For production: https://{YOUR_DOMAIN}/api/auth/callback/google
+For development: http://localhost:3000/api/auth/callback/google
+
+```js
+import GoogleProvider from "next-auth/providers/google";
+...
+providers: [
+  GoogleProvider({
+    clientId: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET
+  })
+]
+...
+```
 
 
 
