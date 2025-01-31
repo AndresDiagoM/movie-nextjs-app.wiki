@@ -1,6 +1,6 @@
 # Minimizing Image Optimization Costs in Vercel with Next.js
 
-![Next.js Image Optimization](https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/6lNy94U0KBPVKjR7E4w3wq/4d8a75b5b3e0b32f942a0c5c5e5b0e0f/next-image-optimization.png)
+![Next.js Image Optimization](https://nextjs.org/static/images/learn/image-optimization/next-image.png)
 
 Learn how to optimize image usage in Next.js applications to avoid unexpected Vercel costs and prevent `OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` errors.
 
